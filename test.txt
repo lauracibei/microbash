@@ -1,0 +1,69 @@
+Nicolò Ceretti (6147066) Laura Cibei (6403311)
+- test cambio directory non esistente
+	scopo: verificare il comportamento della shell quando la directory di destinazione non esiste
+	situazione iniziale: ambiente in cui la directory "test" non esiste
+	linea inviata alla microbash: cd test
+	risultato atteso: "Couldn't change current working directory: No such file or directory"
+	
+- test cd con pipe
+	scopo: verificare il comportamento della shell quando si utilizza una pipeline con cd
+	linea inviata alla microbash: cd test | ls
+	risultato atteso: "Only 1 command is expected when using cd: Success"
+	
+- test cd con redirezione in output
+	scopo: verificare il comportamento della shell quando si utilizza una redirezione in output con cd
+	linea inviata alla microbash: cd test >result
+	risultato atteso: "cd is not allowed to use i/o redirections: Success"
+	
+- test cd con redirezione in input
+	scopo: verificare il comportamento della shell quando si utilizza una redirezione in input con cd
+	linea inviata alla microbash: cd <test
+	risultato atteso: "cd is not allowed to use i/o redirections: Success"
+
+- test redirezione con spazi 
+	scopo: verificare il comportamento della shell quando si inserisce uno spazio tra una redirezione e la destinazione
+	linea iniviata alla microbash: cat test > result
+	risultato atteso: "Parsing error: no path specified for output redirection"
+	
+- test redirezione in input comando non primo
+	scopo: verificare il comportamento della shell quando si inserisce una redirezione in input ad un comando non primo
+	linea inviata alla microbash: ls test/ | grep <test
+	risultato atteso: "Input rediretions are only allowed in first command: Success"
+	
+- test redirezione in output primo comando
+	scopo: verificare il comportamento della shell quando si inserisce una redirezione in output nel primo comando di una pipeline
+	linea inviata alla microbash: grep test >result | ls test/
+	risultato atteso: "Output rediretions are only allowed in last command: Success"
+
+- test cd con più argomenti
+	scopo: verificare il comportamento della shell quando si vuole utilizzare più di 1 argomento con cd
+	linea inviata alla microbash: cd test && ls
+	risultato atteso: "cd is not allowed to have more than 1 argument: Success"
+	
+- test cat con file non esistente
+	scopo: verificare il comportamento della shell quando si vuole stampare a stdout un file non esistente
+	situazione iniziale: ambiente in cui il file "test" non esiste
+	linea inviata alla microbash: cat test
+	risultato atteso: "cat: test: File o directory non esistente
+			   Child process with PID 20800 exited with status 1." 
+	Notare l'avviso riguardante alla chiusura del processo con status code 1, corretto in questo caso
+	
+- test echo con redirezione in output
+	scopo: verificare il comportamento della shell quando si vuole reindirizzare lo stdout ad un file non esistente
+	situazione iniziale: ambiente in cui il file "test" non esiste
+	linea inviata alla microbash: echo test >test
+	risultato atteso: il file viene creato con permessi 644 (-rw-rw-rw-), ed viene riempito con lo stdout reindirizzato da echo
+
+- test echo senza permessi
+	scopo: verificare il comportamento della shell quando si vuole reindirizzare lo stdout ad un file in cui non si hanno permessi di scrittura
+	situazione iniziale: ambiente in cui il file "test" ha permessi 444 (-r--r--r--)
+	linea inviata alla microbash: echo test >test
+	risultato atteso: "Couldn't assign curr_stdout: Permission denied"
+	
+- test di lettura senza permessi
+	scopo: verificare il comportamento della shell quando si vuole leggere un file di cui non si hanno permessi di lettura
+	situazione iniziale: ambiente in cui il file "test" ha permessi 200 (-w-------)
+	linea inviata alla microbash: cat test
+	risultato atteso: "cat: test: Permesso negato
+			   Child process with PID 21481 exited with status 1."
+	Notare l'avviso riguardante alla chiusura del processo con status code 1, corretto in questo caso
